@@ -1,0 +1,41 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.conda/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment & credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Raw MAGE dataset files (exceeds GitHub 100 MB limit; see data/raw/README.md)
+data/raw/*.csv
+data/raw/*.parquet
+data/raw/*.jsonl
+
+# Large archives & temporary files
+*.zip
+*.tar.gz
+*.tmp
+*.bak
+/tmp/
