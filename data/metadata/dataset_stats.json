@@ -1,0 +1,18 @@
+{
+  "train":{
+    "available_continuation_plus_human":288157,
+    "after_min_words_filter":278758,
+    "sampled":12000,
+    "ai":6000,
+    "human":6000,
+    "generators_in_sample":27
+  },
+  "test":{
+    "available_continuation_plus_human":52967,
+    "after_min_words_filter":49924,
+    "sampled":4000,
+    "ai":2000,
+    "human":2000,
+    "generators_in_sample":27
+  }
+}
