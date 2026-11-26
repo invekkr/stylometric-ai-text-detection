@@ -1,0 +1,26 @@
+train rows 319071 cols ['text', 'label', 'src'] | orig label counts {0: 225753, 1: 93318} | src-derived human 93318 machine 225753 | label==1 iff human: True
+   prompt types: {'continuation': 194839, nan: 93318, 'topical': 15697, 'specified': 15217}
+valid rows 56792 cols ['text', 'label', 'src'] | orig label counts {0: 27993, 1: 28799} | src-derived human 28799 machine 27993 | label==1 iff human: True
+   prompt types: {nan: 28799, 'continuation': 24151, 'topical': 1959, 'specified': 1883}
+test rows 56819 cols ['text', 'label', 'src'] | orig label counts {0: 28078, 1: 28741} | src-derived human 28741 machine 28078 | label==1 iff human: True
+   prompt types: {nan: 28741, 'continuation': 24226, 'topical': 1960, 'specified': 1892}
+TOTAL rows 432682
+domains train ['cmv', 'eli5', 'hswag', 'roct', 'sci_gen', 'squad', 'tldr', 'wp', 'xsum', 'yelp']
+
+SAMPLE train 12000 AI 6000
+ per domain x class min/max: 600 600
+ machine prompt types in sample: {'continuation': 6000}
+ human src all _human: True | AI src all _machine_continuation_: True
+ min whitespace words in sample: 30 | words<30: 0
+ generators: 27 min/max count per generator: 190 269 | ratio max/min 1.4
+ generator column NaN for AI rows: 0
+
+SAMPLE test 4000 AI 2000
+ per domain x class min/max: 200 200
+ machine prompt types in sample: {'continuation': 2000}
+ human src all _human: True | AI src all _machine_continuation_: True
+ min whitespace words in sample: 30 | words<30: 0
+ generators: 27 min/max count per generator: 41 92 | ratio max/min 2.2
+ generator column NaN for AI rows: 0
+
+scripts referencing valid.csv: none

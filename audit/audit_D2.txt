@@ -1,0 +1,10 @@
+test rows sharing 30-word prefix with a train-sample row: 118 | of which AI: 116 human: 2
+  FC1_RF: acc on shared-prefix rows 0.822 (n=118) vs other rows 0.799
+  FC5_RF: acc on shared-prefix rows 0.864 (n=118) vs other rows 0.839
+  FC4_RF: acc on shared-prefix rows 0.881 (n=118) vs other rows 0.749
+  FC5_LR: acc on shared-prefix rows 0.831 (n=118) vs other rows 0.807
+  matching train rows: mean label 0.887 (0=human,1=AI) -> same-label share 0.924
+TRAIN sample: prefixes with >1 row: 1647 | rows in such groups: 3958 of 12000 | groups containing BOTH human and AI: 544
+TEST sample: rows in prefix groups >1: 1638 of 4000
+full train: mean words human 195.9 | AI continuation 228.7
+sampled AI train texts with <=60 words (30-word human prefix >=50% of text): 1781 of 6000 = 0.297

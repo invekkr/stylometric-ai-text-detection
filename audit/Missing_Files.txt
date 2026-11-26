@@ -1,0 +1,10 @@
+Files that were requested but do NOT exist (nothing was created to replace them):
+
+1. README / execution instructions - no README or run-instructions file was ever written for the experiments.
+2. Standalone label-mapping file - none exists. The mapping (MAGE label 1 = human, 0 = machine; project label_ai 1 = AI, 0 = human, derived from the `src` column) is only in the code: Source_Code/prepare_data.py.
+3. Standalone bootstrap confidence-interval file - none exists. The bootstrap CIs (acc_ci_low, acc_ci_high, f1_ci_low, f1_ci_high) are columns inside Experiment_Results/results_15_experiments.csv.
+4. Execution logs for prepare_data.py, extract_features.py and paired_tests.py - their console output was not saved to files. Only run_experiments.py has a saved log (Execution_Logs/run_log.txt).
+5. Timing log for feature extraction - never recorded.
+6. Jupyter notebooks - none; the work was done as Python scripts.
+7. Saved/trained model files - none; models were fitted in memory and only predictions and metrics were saved.
+8. Raw MAGE files (train.csv, valid.csv, test.csv) - deliberately NOT included (about 550 MB). Source: https://huggingface.co/datasets/yaful/MAGE . The exact 12,000 + 4,000 text samples used are included instead (Dataset_Information/sample_train.csv, sample_test.csv).

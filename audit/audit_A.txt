@@ -1,0 +1,31 @@
+prediction file labels match test split labels: True; rows 4000
+
+[1] Metrics recomputed from the SAVED prediction file vs results csv (hard predictions)
+max abs diff acc/prec/rec/F1: 0 | confusion counts identical for all 15: True
+
+[2] INDEPENDENT RE-TRAIN of all 15 pipelines from the pickles (fresh fit, same seed) vs saved results
+  exp  1 FC1 LR  acc re-run 0.7602 saved 0.7602 | predictions identical to saved: True | AUC diff 0.0e+00
+  exp  2 FC1 SVM acc re-run 0.7630 saved 0.7630 | predictions identical to saved: True | AUC diff 0.0e+00
+  exp  3 FC1 RF  acc re-run 0.7993 saved 0.7993 | predictions identical to saved: True | AUC diff 0.0e+00
+  exp  4 FC2 LR  acc re-run 0.5975 saved 0.5975 | predictions identical to saved: True | AUC diff 0.0e+00
+  exp  5 FC2 SVM acc re-run 0.5980 saved 0.5980 | predictions identical to saved: True | AUC diff 0.0e+00
+  exp  6 FC2 RF  acc re-run 0.7127 saved 0.7127 | predictions identical to saved: True | AUC diff 0.0e+00
+  exp  7 FC3 LR  acc re-run 0.5968 saved 0.5968 | predictions identical to saved: True | AUC diff 0.0e+00
+  exp  8 FC3 SVM acc re-run 0.5950 saved 0.5950 | predictions identical to saved: True | AUC diff 0.0e+00
+  exp  9 FC3 RF  acc re-run 0.6920 saved 0.6920 | predictions identical to saved: True | AUC diff 0.0e+00
+  exp 10 FC4 LR  acc re-run 0.7040 saved 0.7040 | predictions identical to saved: True | AUC diff 0.0e+00
+  exp 11 FC4 SVM acc re-run 0.6833 saved 0.6833 | predictions identical to saved: True | AUC diff 0.0e+00
+  exp 12 FC4 RF  acc re-run 0.7525 saved 0.7525 | predictions identical to saved: True | AUC diff 0.0e+00
+  exp 13 FC5 LR  acc re-run 0.8080 saved 0.8080 | predictions identical to saved: True | AUC diff 0.0e+00
+  exp 14 FC5 SVM acc re-run 0.7863 saved 0.7863 | predictions identical to saved: True | AUC diff 0.0e+00
+  exp 15 FC5 RF  acc re-run 0.8395 saved 0.8395 | predictions identical to saved: True | AUC diff 0.0e+00
+experiments whose re-run predictions differ from saved: 0 | max AUC diff 0
+
+[3] Bootstrap CI reproduction (same seed/sequence as run_experiments)
+max abs diff in accuracy CI bounds vs saved: 0.0
+
+[4] McNemar reproduction
+McNemar rows: 33 | rows not reproduced: 0
+
+[5] Log evidence
+run_log.txt lines: 31 | experiment records in log: 15

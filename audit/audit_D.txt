@@ -1,0 +1,25 @@
+=== exact duplicate checks (normalised: whitespace collapsed + lowercased), FULL files
+distinct texts 432537 of 432682 | texts appearing >1 time: 145
+texts present in >1 split: 65
+texts with conflicting human/AI label: 1
+raw exact dup texts: 52
+
+=== near-duplicate / prefix overlap (first K words), FULL files
+K=12: distinct prefixes 189299 of 429700 rows; prefixes shared by >1 row: 10142; rows involved: 250543
+   prefixes spanning >1 split: 574; rows involved: 17014
+   prefixes shared by human AND machine text: 8719
+   prefix groups with train AND test rows: 284
+K=30: distinct prefixes 191687 of 413522 rows; prefixes shared by >1 row: 9375; rows involved: 231210
+   prefixes spanning >1 split: 426; rows involved: 16104
+   prefixes shared by human AND machine text: 8078
+   prefix groups with train AND test rows: 196
+
+=== same checks restricted to the SAMPLED train/test used in experiments
+sampled test texts exactly in sampled train: 0
+K=12: sampled test rows whose 12-word prefix appears in sampled train: 118
+   within sampled train+test: prefixes appearing >1 time: 2333
+K=30: sampled test rows whose 30-word prefix appears in sampled train: 118
+   within sampled train+test: prefixes appearing >1 time: 2194
+
+=== do machine continuations echo the human prompt prefix? (full train file)
+machine continuation texts: 194839 | whose first-12-words equal some human text's first-12-words in same file: 186999

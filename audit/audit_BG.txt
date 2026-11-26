@@ -1,0 +1,73 @@
+=== B: report tables vs CSV
+Tables 5.2-5.4 rows checked: 15 | mismatches: 0 []
+  '0.840' in report text: True
+  '0.829' in report text: True
+  '0.908' in report text: True
+  '0.889' in report text: True
+  '0.775' in report text: True
+  '12,000' in report text: True
+  '4,000' in report text: True
+  '9.7%' in report text: True
+  best exp: 15 FC5 RF 0.8395 0.8285 0.9082 FPR 0.0965
+  fit_seconds min/max: 0.023 6.24 (report: 0.02 to 6.2)
+
+=== E: methodology evidence from code
+4:classifier). Pipeline.fit() sees only the training split; the test split is only passed to
+54:        parts.append(("dense", Pipeline(steps), dense_cols))
+59:    ct = ColumnTransformer(parts, sparse_threshold=1.0)
+60:    return Pipeline([("features", ct), ("clf", make_clf(clf_name))])
+72:    Xtr, ytr = tr[["text"] + ALL_DENSE], tr.label_ai.values
+73:    Xte, yte = te[["text"] + ALL_DENSE], te.label_ai.values
+81:            t0 = time.time(); pipe.fit(Xtr, ytr); fit_s = time.time() - t0
+108:    pd.DataFrame(preds).assign(label=yte, domain=te.domain.values).to_csv(OUT_DIR / "test_predictions.csv", index=False)
+121:    # per-domain accuracy on the test split (same fitted models, no refit)
+123:    out = {k: pr.assign(ok=(pr[k] == pr.label)).groupby("domain").ok.mean() for k in preds}
+124:    pd.DataFrame(out).to_csv(OUT_DIR / "per_domain_accuracy.csv")
+
+dense cols: 63 | forbidden cols among inputs: []
+group sizes: {'FC1': 14, 'FC2': 22, 'FC3': 27} | overlapping feature names between groups: 0
+NaN/inf in train dense: 0 0
+lexical_density group: ['FC3']
+
+=== F: 5% FPR evidence
+code with threshold/calibration/fpr: src/run_experiments.py:59:    ct = ColumnTransformer(parts, sparse_threshold=1.0)
+src/run_experiments.py:86:            fpr, tpr, _ = roc_curve(yte, score)
+src/run_experiments.py:96:            preds[key] = pred; rocs[key] = (fpr[::max(1, len(fpr)//400)], tpr[::max(1, len(tpr)//400)])
+
+  report '5%': 4: Test accuracy of the 15 experiments with 95% bootstrap confidence intervals 28 Figure 5.
+  report '5%':  On a balanced sample of 20,000 essays from a Kaggle “AI vs Human Text” corpus (split 80/10/10 with stratification) they report about 97% accuracy for the CNN and 95% for the Random Forest, in-domain only.
+  report '5%':  They stress reporting accuracy at a fixed false-positive rate (5%) and keep 10% of the data as a hidden test set.
+  report '5%': 98 for GPT-4 vs Wikipedia One text type; English only; no tuning Interpretable features work on short text; shows text-type dependence [4] Updated MAGE: 10 domains, 30 LLMs, continuation prompts 284 features in 11 areas; ablation by area Li
+  report '5%':  The studies use different datasets (Wikipedia summaries, MAGE, Kaggle essays), different splits and different metrics, so a 95% accuracy on one dataset says little about performance on another.
+  report '5%':  Criterion MAGE RAID (non-adversarial part) Kaggle AI vs Human Accessibility Public; CSV files on Hugging Face [18]; no login needed Public; released with a Python package; 10% of data released without labels as a hidden test set [3] Kaggle
+  report '5%':  First, 95% bootstrap confidence intervals for accuracy and F1 are computed from 1,000 resamples of the test predictions [19].
+  report '5%':  Intervals are 95% bootstrap confidence intervals over test texts.
+  report '5%': 4: Test accuracy of the 15 experiments with 95% bootstrap confidence intervals.
+  report '5%': 2: Results of Logistic Regression on the five feature configurations (test split; accuracy with 95% CI).
+  report '5%':  Feature configuration Accuracy (95% CI) Precision Recall F1 ROC-AUC FC1 – Lexical and stylometric 0.
+  report '5%': 3: Results of Linear SVM on the five feature configurations (test split; accuracy with 95% CI).
+  report '5%':  Feature configuration Accuracy (95% CI) Precision Recall F1 ROC-AUC FC1 – Lexical and stylometric 0.
+  report '5%': 4: Results of Random Forest on the five feature configurations (test split; accuracy with 95% CI).
+  report '5%':  Feature configuration Accuracy (95% CI) Precision Recall F1 ROC-AUC FC1 – Lexical and stylometric 0.
+  report '5%': 04 at 95%), and they come from models trained on all ten domains: they are not a cross-domain test.
+  report '5%': 5: Test accuracy of the 15 experiments (95% bootstrap CI in brackets).
+  report '5%':  Third, absolute accuracy is moderate: the best model is correct on about 84% of test texts, below the 95% to 97% reported for other feature-based detectors on a different dataset [13].
+
+=== G: title / terminology
+PDF | 'feature selection': 5 | 'feature configuration': 39 | 'C1-C5' labels: 0 | 'FC1-FC5': 149
+DOCX | 'feature selection': 5 | 'feature configuration': 34 | 'C1-C5' labels: 0 | 'FC1-FC5': 61
+   >> LINGUISTIC FEATURE SELECTION FOR AI-GENERATED
+   >> Feature Selection for AI-Generated Text Detection Using Traditional Machine Learning”, which is
+   >> Feature Selection for AI-Generated Text Detection Using Traditional Machine Learning”, which is
+   >> traditional classifiers need substantial domain expertise for feature selection and may struggle with
+   >> The test split is not used for feature selection, hyper-parameter choice or any design
+title in report:  A COMPARATIVE STUDY OF STYLOMETRIC AND LINGUISTIC FEATURE SELECTION FOR AI-GENERATED TEXT DETECTION USING TRADITIONAL MACHINE LEARNING A PROJECT REPORT SUBMITTED IN P
+
+=== claims about leakage/duplicates etc in report
+  'leakage': ['ugh the already-fitted pipeline for prediction. This design makes the following leakage controls automatic: Imputation values, scaler statistics and the TF-IDF vocabulary and ID', 'set) were evaluated with three classifiers in exactly 15 experiments, using one leakage-free pipeline per experiment, and results were reported with accuracy, precision, recall,']
+  'duplicate': []
+  'prefix': []
+  'near-dup': []
+  'validation file': ['d are `train.csv` and `test.csv` of the Hugging Face release [18]; the official validation file was not needed because no hyper- parameter tuning was performed. MAGE texts come from ten']
+  'stratified': ['s were available, of which 278,758 and 49,924 had at least 30 words. A balanced stratified sample was then drawn with a fixed seed (42): 600 human and 600 AI texts per domain for t', 'and readability) are unreliable for very short texts; and (5) draw the balanced stratified sample. Text is not lower-cased, stripped of punctuation or stripped of stop words before', 'ining and test pools are different MAGE files, and sampling inside each file is stratified by domain and class. The test split is not used for feature selection, hyper-parameter ch']
+  'lexical density' mentions: [' per word; proportion of each of the 17 universal POS tags; lexical density; mean dependency distance FC4 TF-IDF (10,000) Unigrams and bigrams, lower-cased, minimum document frequency 5, the 10,000 most frequent terms of the training s', 'the share of tokens with each of the 17 universal POS tags. Lexical density is the share of content words (nouns, proper nouns, verbs, adjectives, adverbs) among non-punctuation tokens. Mean dependency distance is the average distance,']
