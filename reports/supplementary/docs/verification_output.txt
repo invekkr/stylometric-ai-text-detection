@@ -1,0 +1,23 @@
+[original, read-only] best existing experiment: FC5+RF: acc=0.8395 P=0.8893 R=0.7755 F1=0.8285 AUC=0.9082   (task brief: 83.95 / 88.93 / 77.55 / 82.85 / 90.82)
+[original] matches brief: True  | n experiments in original file: 15
+
+[ablation] 5 result rows; prediction file rows=4000; labels identical to original test split: True
+   FC5 (all groups, baseline)       acc=0.8395 F1=0.8285 AUC=0.9082 CM=[1807,193,449,1551]  max|diff vs results.csv|=0.0e+00
+   FC5 without FC1                  acc=0.7837 F1=0.7763 AUC=0.8614 CM=[1634,366,499,1501]  max|diff vs results.csv|=0.0e+00
+   FC5 without FC2                  acc=0.8320 F1=0.8202 AUC=0.9029 CM=[1795,205,467,1533]  max|diff vs results.csv|=0.0e+00
+   FC5 without FC3                  acc=0.8385 F1=0.8260 AUC=0.9091 CM=[1821,179,467,1533]  max|diff vs results.csv|=0.0e+00
+   FC5 without FC4                  acc=0.8420 F1=0.8332 AUC=0.9203 CM=[1789,211,421,1579]  max|diff vs results.csv|=0.0e+00
+   -> maximum difference between recomputed and stored metrics: 0.00e+00  (PASS)
+[ablation] baseline predictions identical to ORIGINAL FC5_RF predictions (4000/4000 texts): True
+[ablation] feature counts: FC5 (all groups, baseline): 10063, FC5 without FC1: 10049, FC5 without FC2: 10041, FC5 without FC3: 10036, FC5 without FC4: 63
+[ablation] expected counts (10063 minus removed block; w/o FC4 = 63): MATCH
+
+[xgboost] 5 result rows; prediction file rows=4000; labels identical to original test split: True
+   FC1_XGB                          acc=0.7960 F1=0.7861 AUC=0.8827 CM=[1685,315,501,1499]  max|diff vs results.csv|=0.0e+00
+   FC5_XGB                          acc=0.8578 F1=0.8512 AUC=0.9352 CM=[1804,196,373,1627]  max|diff vs results.csv|=0.0e+00
+   FC2_XGB                          acc=0.7265 F1=0.7182 AUC=0.8075 CM=[1512,488,606,1394]  max|diff vs results.csv|=0.0e+00
+   FC3_XGB                          acc=0.7047 F1=0.6991 AUC=0.7838 CM=[1447,553,628,1372]  max|diff vs results.csv|=0.0e+00
+   FC4_XGB                          acc=0.7658 F1=0.7612 AUC=0.8510 CM=[1570,430,507,1493]  max|diff vs results.csv|=0.0e+00
+   -> maximum difference between recomputed and stored metrics: 0.00e+00  (PASS)
+
+[xgboost] configurations that ran: FC1, FC5, FC2, FC3, FC4

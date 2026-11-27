@@ -1,0 +1,39 @@
+2026-12-02 13:26:57,054 | INFO | python 3.12.11 | macOS-27.2.1-arm64-arm-64bit
+2026-12-02 13:26:57,054 | INFO | versions: {"numpy": "2.5.5", "pandas": "3.1.2", "scipy": "1.18.1", "scikit_learn": "1.9.1"}
+2026-12-02 13:26:57,069 | INFO | input (read-only) project/data/features_train.pkl sha256=43826f6caafbb372d9a92e5e4d1c42cc0320d45e295b64548e0fb596e4f114c5
+2026-12-02 13:26:57,073 | INFO | input (read-only) project/data/features_test.pkl sha256=354583e61986c0869c0b3bcec1fc6ab04bd6179ada9505a36b0bd55ea6b58bd4
+2026-12-02 13:26:57,074 | INFO | input (read-only) project/outputs/feature_groups.json sha256=604d364a65f84a18bb78309036db77a792156011a3f5c52033134e14a03e30a9
+2026-12-02 13:26:57,074 | INFO | input (read-only) project/outputs/results_15_experiments.csv sha256=8e27cfbcb0e78a691d8a446826ad61ef6c47c541f17e60ae90a7da34320dc72e
+2026-12-02 13:26:57,075 | INFO | input (read-only) project/outputs/test_predictions.csv sha256=67fc2e207f90c3cc24106771a285e4251ecff9161e3deb9884d4f1dd93a19399
+2026-12-02 13:26:57,081 | INFO | train n=12000 (AI 6000) | test n=4000 (AI 2000)
+2026-12-02 13:26:57,081 | INFO | feature counts: FC1=14 FC2=22 FC3=27  (sum=63), FC4 TF-IDF max_features=10000
+2026-12-02 13:26:57,081 | INFO | Random Forest: n_estimators=200, criterion=gini, max_features=sqrt, max_depth=None, random_state=42 (primary)
+2026-12-02 13:26:57,518 | INFO | sensitivity mask: 118 test rows share a 30-word prefix with a train-sample text
+2026-12-02 13:27:03,176 | INFO | [A1] FC5 (all groups, baseline) | features=10063 | acc=0.8395 P=0.8893 R=0.7755 F1=0.8285 AUC=0.9082 FPR=0.0965 | fit+predict 4.9s
+2026-12-02 13:27:07,750 | INFO |       seed 43: acc=0.8383 F1=0.8281
+2026-12-02 13:27:12,329 | INFO |       seed 44: acc=0.8380 F1=0.8261
+2026-12-02 13:27:17,019 | INFO |       seed 45: acc=0.8355 F1=0.8237
+2026-12-02 13:27:21,649 | INFO |       seed 46: acc=0.8340 F1=0.8223
+2026-12-02 13:27:27,323 | INFO | [A2] FC5 without FC1 | features=10049 | acc=0.7837 P=0.8040 R=0.7505 F1=0.7763 AUC=0.8614 FPR=0.1830 | fit+predict 4.9s
+2026-12-02 13:27:31,904 | INFO |       seed 43: acc=0.7812 F1=0.7735
+2026-12-02 13:27:36,430 | INFO |       seed 44: acc=0.7792 F1=0.7700
+2026-12-02 13:27:40,910 | INFO |       seed 45: acc=0.7800 F1=0.7708
+2026-12-02 13:27:45,320 | INFO |       seed 46: acc=0.7805 F1=0.7738
+2026-12-02 13:27:50,521 | INFO | [A3] FC5 without FC2 | features=10041 | acc=0.8320 P=0.8820 R=0.7665 F1=0.8202 AUC=0.9029 FPR=0.1025 | fit+predict 4.4s
+2026-12-02 13:27:55,099 | INFO |       seed 43: acc=0.8283 F1=0.8168
+2026-12-02 13:27:59,512 | INFO |       seed 44: acc=0.8335 F1=0.8226
+2026-12-02 13:28:04,138 | INFO |       seed 45: acc=0.8275 F1=0.8146
+2026-12-02 13:28:08,737 | INFO |       seed 46: acc=0.8260 F1=0.8133
+2026-12-02 13:28:14,012 | INFO | [A4] FC5 without FC3 | features=10036 | acc=0.8385 P=0.8954 R=0.7665 F1=0.8260 AUC=0.9091 FPR=0.0895 | fit+predict 4.5s
+2026-12-02 13:28:18,802 | INFO |       seed 43: acc=0.8400 F1=0.8279
+2026-12-02 13:28:23,412 | INFO |       seed 44: acc=0.8365 F1=0.8243
+2026-12-02 13:28:28,128 | INFO |       seed 45: acc=0.8400 F1=0.8280
+2026-12-02 13:28:32,769 | INFO |       seed 46: acc=0.8383 F1=0.8264
+2026-12-02 13:28:34,211 | INFO | [A5] FC5 without FC4 | features=63 | acc=0.8420 P=0.8821 R=0.7895 F1=0.8332 AUC=0.9203 FPR=0.1055 | fit+predict 0.7s
+2026-12-02 13:28:34,877 | INFO |       seed 43: acc=0.8435 F1=0.8354
+2026-12-02 13:28:35,567 | INFO |       seed 44: acc=0.8405 F1=0.8315
+2026-12-02 13:28:36,233 | INFO |       seed 45: acc=0.8458 F1=0.8378
+2026-12-02 13:28:36,904 | INFO |       seed 46: acc=0.8485 F1=0.8400
+2026-12-02 13:28:36,923 | INFO | baseline predictions identical to ORIGINAL FC5_RF predictions: True
+2026-12-02 13:28:36,923 | INFO | FAILED experiments: none
+2026-12-02 13:28:36,923 | INFO | DONE. wrote results.csv, predictions.csv, multiseed files, sensitivity file

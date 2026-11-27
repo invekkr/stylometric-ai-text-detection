@@ -1,0 +1,16 @@
+2026-12-02 13:29:23,034 | INFO | python 3.12.11 | macOS-27.2.1-arm64-arm-64bit
+2026-12-02 13:29:23,034 | INFO | versions: {"numpy": "2.5.5", "pandas": "3.1.2", "scipy": "1.18.1", "scikit_learn": "1.9.1", "xgboost": "3.4.1"}
+2026-12-02 13:29:23,045 | INFO | input (read-only) project/data/features_train.pkl sha256=43826f6caafbb372d9a92e5e4d1c42cc0320d45e295b64548e0fb596e4f114c5
+2026-12-02 13:29:23,049 | INFO | input (read-only) project/data/features_test.pkl sha256=354583e61986c0869c0b3bcec1fc6ab04bd6179ada9505a36b0bd55ea6b58bd4
+2026-12-02 13:29:23,049 | INFO | input (read-only) project/outputs/feature_groups.json sha256=604d364a65f84a18bb78309036db77a792156011a3f5c52033134e14a03e30a9
+2026-12-02 13:29:23,049 | INFO | input (read-only) project/outputs/results_15_experiments.csv sha256=8e27cfbcb0e78a691d8a446826ad61ef6c47c541f17e60ae90a7da34320dc72e
+2026-12-02 13:29:23,050 | INFO | input (read-only) project/outputs/test_predictions.csv sha256=67fc2e207f90c3cc24106771a285e4251ecff9161e3deb9884d4f1dd93a19399
+2026-12-02 13:29:23,056 | INFO | XGBoost hyper-parameters (fixed in advance, not tuned): {'n_estimators': 300, 'learning_rate': 0.1, 'max_depth': 6, 'subsample': 0.8, 'colsample_bytree': 0.8, 'min_child_weight': 1, 'reg_lambda': 1.0, 'tree_method': 'hist', 'objective': 'binary:logistic', 'eval_metric': 'logloss', 'random_state': 42, 'n_jobs': -1}
+2026-12-02 13:29:23,056 | INFO | pre-declared run order: ['FC1', 'FC5', 'FC2', 'FC3', 'FC4']
+2026-12-02 13:29:24,898 | INFO | [X1] FC1+XGBoost | features=14 | acc=0.7960 P=0.8264 R=0.7495 F1=0.7861 AUC=0.8827 FPR=0.1575 | 0.7s
+2026-12-02 13:29:44,672 | INFO | [X2] FC5+XGBoost | features=10063 | acc=0.8578 P=0.8925 R=0.8135 F1=0.8512 AUC=0.9352 FPR=0.0980 | 19.0s
+2026-12-02 13:29:46,128 | INFO | [X3] FC2+XGBoost | features=22 | acc=0.7265 P=0.7407 R=0.6970 F1=0.7182 AUC=0.8075 FPR=0.2440 | 0.7s
+2026-12-02 13:29:47,599 | INFO | [X4] FC3+XGBoost | features=27 | acc=0.7047 P=0.7127 R=0.6860 F1=0.6991 AUC=0.7838 FPR=0.2765 | 0.7s
+2026-12-02 13:30:08,026 | INFO | [X5] FC4+XGBoost | features=10000 | acc=0.7658 P=0.7764 R=0.7465 F1=0.7612 AUC=0.8510 FPR=0.2150 | 19.7s
+2026-12-02 13:30:08,045 | INFO | FAILED experiments: none
+2026-12-02 13:30:08,045 | INFO | DONE
